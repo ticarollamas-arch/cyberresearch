@@ -24,6 +24,7 @@ from .state_matrix import compare_actor_hars
 from .vrp_reporter import (
     GOOGLE_VRP_MATRIX,
     META_BOUNTY_GUIDELINES,
+    build_discord_card,
     build_hof_html_report,
     build_hof_markdown_report,
     compute_cvss31,
@@ -237,7 +238,20 @@ def _cmd_report(args: argparse.Namespace) -> int:
                 cvss_info,
             )
             Path(args.html_out).write_text(html_doc, encoding="utf-8")
-            print(f"[ok] Relatório HTML (paleta GitHub) salvo em: {args.html_out}")
+            print(f"[ok] Relatório HTML salvo em: {args.html_out}")
+        if args.discord_out:
+            dcard = build_discord_card(
+                title=args.title,
+                target_platform=args.platform,
+                asset=args.asset,
+                cwe=args.cwe,
+                cvss_vector=args.cvss,
+                summary=args.summary,
+                google_est=g_est,
+                meta_est=m_est,
+            )
+            Path(args.discord_out).write_text(dcard, encoding="utf-8")
+            print(f"[ok] Card Markdown p/ Discord salvo localmente em: {args.discord_out}")
     else:
         print(md)
     return 0
@@ -326,6 +340,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp_rep.add_argument("--league", choices=["none", "bronze", "silver", "gold", "platinum", "diamond"], default="none")
     sp_rep.add_argument("-o", "--out", help="Salvar Markdown em arquivo")
     sp_rep.add_argument("--html-out", help="Salvar também relatório HTML autônomo")
+    sp_rep.add_argument("--discord-out", help="Salvar card resumido em Markdown para notas privadas no Discord")
     sp_rep.set_defaults(func=_cmd_report)
 
     return p

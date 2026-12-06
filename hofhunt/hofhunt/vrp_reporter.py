@@ -233,6 +233,34 @@ def build_hof_markdown_report(
 """
 
 
+def build_discord_card(
+    title: str,
+    target_platform: str,
+    asset: str,
+    cwe: str,
+    cvss_vector: str,
+    summary: str,
+    google_est: Optional[Dict[str, Any]] = None,
+    meta_est: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Gera card compacto em Markdown para anotações privadas de estudo/equipe no Discord (100% local, sem webhook)."""
+    cvss = compute_cvss31(cvss_vector)
+    est_line = ""
+    if google_est:
+        est_line += f"\n> **Estimativa Google VRP:** `${google_est['estimated_usd']:,.2f}` (`{google_est['category']}` · `{google_est['domain_tier']}`)"
+    if meta_est:
+        est_line += f"\n> **Estimativa Meta Bounty:** `${meta_est['with_bonus_usd']:,.2f}` (Liga `{meta_est['hackerplus_league']}`)"
+    return (
+        f"### 🛡️ [HofHuntBounty · {cvss['severity']} · {cvss['bugcrowd_vrt']}] {title}\n"
+        f"> **Plataforma:** {target_platform} | **Ativo:** `{asset}`\n"
+        f"> **CWE:** `{cwe}` | **CVSS v3.1:** `{cvss['score']}` (`{cvss['vector']}`)"
+        f"{est_line}\n"
+        f"**Resumo Técnico:** {summary}\n"
+        f"*Gerado localmente via `hofhunt` · CyberHuntLab (sem envio externo)*\n"
+    )
+
+
+
 def build_hof_html_report(markdown_title: str, findings: List[Dict[str, Any]], cvss_info: Dict[str, Any]) -> str:
     """Gera relatório HTML 100% autônomo na paleta oficial GitHub Primer Dark."""
     rows = []

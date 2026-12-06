@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HofHuntBounty — README, Descrição &amp; Manual de Uso Completo · CyberHuntLab</title>
+<style>
+  :root {
+    --bg-deep: #070B14;
+    --bg-mid: #0D1526;
+    --bg-card: #0F172A;
+    --bg-inset: #050811;
+    --border: #1E293B;
+    --fg: #F8FAFC;
+    --fg-sub: #CBD5E1;
+    --fg-muted: #94A3B8;
+    --cyan: #22D3EE;
+    --purple: #8B5CF6;
+    --purple-light: #C4B5FD;
+    --red: #EF4444;
+    --red-light: #FCA5A5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(145deg, #070B14 0%, #0D1526 60%, #1A0B2E 100%);
+    background-attachment: fixed;
+    color: var(--fg);
+    font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+  .banner-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(139, 92, 246, 0.25);
+    margin-bottom: 18px;
+  }
+  .badges-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .chl-pill {
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+  .chl-pill.purple { border-color: var(--purple); color: var(--purple-light); }
+  .chl-pill.cyan { border-color: var(--cyan); color: #67E8F9; }
+  .chl-pill.red { border-color: var(--red); color: var(--red-light); }
+  .nav-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    padding: 8px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 190px;
+    background: transparent;
+    color: var(--fg-muted);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--fg); background: rgba(255,255,255,0.03); }
+  .tab-btn.active {
+    background: linear-gradient(90deg, rgba(34,211,238,0.14), rgba(139,92,246,0.20));
+    border-color: var(--purple);
+    color: var(--fg);
+  }
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+  .card {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    color: var(--fg);
+    border-left: 4px solid var(--cyan);
+    padding-left: 12px;
+  }
+  .card h3 {
+    margin: 16px 0 8px;
+    font-size: 16.5px;
+    color: var(--purple-light);
+  }
+  p, li { color: var(--fg-sub); font-size: 14.5px; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  pre {
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
+    font-size: 12.8px;
+    color: #E2E8F0;
+    margin: 10px 0;
+    white-space: pre-wrap;
+  }
+  code {
+    font-family: "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
+    background: var(--bg-inset);
+    color: var(--cyan);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 12.8px;
+  }
+  pre code { background: transparent; padding: 0; color: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13.8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { color: var(--cyan); font-weight: 600; background: rgba(5,8,17,0.5); }
+  input, select {
+    width: 100%;
+    background: var(--bg-inset);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    margin-top: 5px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    background: linear-gradient(90deg, #0891B2, #7C3AED);
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .kpi {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin: 6px 0;
+  }
+  .footer {
+    text-align: center;
+    color: var(--fg-muted);
+    font-size: 13px;
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="banner-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block" viewBox="0 0 1200 340" role="img" aria-label="HofHunt — Suíte Bug Bounty Hall da Fama · Google VRP, Meta, HackerOne e Bugcrowd · CyberHuntLab">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070B14"/>
+      <stop offset="0.6" stop-color="#0D1526"/>
+      <stop offset="1" stop-color="#1A0B2E"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.55" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="tt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="0.48" stop-color="#E2E8F0"/>
+      <stop offset="0.78" stop-color="#C4B5FD"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.12" cy="0.5" r="0.38">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="0.95" cy="0.1" r="0.4">
+      <stop offset="0" stop-color="#EF4444" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#EF4444" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect style="width:100%;height:auto;display:block" rx="20" fill="url(#bg)"/>
+  <rect style="width:100%;height:auto;display:block" rx="20" fill="url(#grid)" opacity="0.5"/>
+  <rect style="width:100%;height:auto;display:block" rx="20" fill="url(#glow)"/>
+  <rect style="width:100%;height:auto;display:block" rx="20" fill="url(#glowR)"/>
+
+  <!-- Trecho decorativo de terminal no canto superior direito -->
+  <g font-family="JetBrains Mono, Consolas, DejaVu Sans Mono, monospace" font-size="13" fill="#4E5B75">
+    <text x="816" y="52">$ hofhunt check graph.facebook.com -p meta</text>
+    <text x="816" y="72">[ok] escopo carregado: program.json</text>
+    <text x="816" y="92">$ hofhunt state-diff --owner a.har --other b.har</text>
+    <text x="816" y="112">[i] ferramenta + README + manual prontos</text>
+    <text x="816" y="132">[✓] publicado no GitHub</text>
+  </g>
+
+  <!-- Logo Hexagonal CyberHuntLab -->
+  <g transform="translate(70 92)">
+    <path d="M78 0 146 39v78L78 156 10 117V39Z" fill="#070B14" stroke="url(#ac)" stroke-width="6"/>
+    <path d="M50 58l26 20-26 20" fill="none" stroke="#22D3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M84 102h28" stroke="#EF4444" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Título Principal + Subtítulos -->
+  <text x="260" y="138" font-family="Segoe UI, Inter, DejaVu Sans, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="url(#tt)">HofHuntBounty</text>
+  <text x="260" y="184" font-family="Segoe UI, Inter, DejaVu Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#CBD5E1">Pesquisa &amp; Auditoria · Bug Bounty · Ferramentas · GitHub</text>
+  <text x="260" y="222" font-family="JetBrains Mono, Consolas, DejaVu Sans Mono, monospace" font-size="18.5" fill="#22D3EE">Google VRP · Meta · HackerOne · Bugcrowd · CyberHuntLab</text>
+
+  <!-- 4 Selos (Pills) -->
+  <g font-family="Segoe UI, Inter, DejaVu Sans, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">
+    <rect x="260" y="246" width="150" height="34" rx="17" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.3"/>
+    <text x="335" y="268" text-anchor="middle" fill="#C4B5FD">Google · Meta</text>
+
+    <rect x="424" y="246" width="150" height="34" rx="17" fill="#0F172A" stroke="#EF4444" stroke-width="1.3"/>
+    <text x="499" y="268" text-anchor="middle" fill="#FCA5A5">Red Team</text>
+
+    <rect x="588" y="246" width="150" height="34" rx="17" fill="#0F172A" stroke="#22D3EE" stroke-width="1.3"/>
+    <text x="663" y="268" text-anchor="middle" fill="#67E8F9">Open Source</text>
+
+    <rect x="752" y="246" width="150" height="34" rx="17" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.3"/>
+    <text x="827" y="268" text-anchor="middle" fill="#C4B5FD">Agente CLI</text>
+  </g>
+
+  <!-- Assinatura CyberHuntLab + Barra Gradiente -->
+  <text x="1136" y="312" text-anchor="end" font-family="Segoe UI, Inter, DejaVu Sans, Helvetica, Arial, sans-serif" font-size="15" fill="#94A3B8">cyberhuntlab.com.br</text>
+  <rect x="0" y="332" width="1200" height="8" fill="url(#ac)"/>
+</svg>
+
+    </div>
+
+    <div class="badges-row">
+      <span class="chl-pill purple">Python 3.9+ · Zero Dependências</span>
+      <span class="chl-pill cyan">Google VRP · Meta Bug Bounty · HackerOne · Bugcrowd</span>
+      <span class="chl-pill red">Escopo &amp; Evidência Primeiro</span>
+      <span class="chl-pill purple">Ana Caroline Lamas · CyberHuntLab</span>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('desc', this)">1. README &amp; Descrição da Ferramenta</button>
+      <button class="tab-btn" onclick="showTab('manual', this)">2. Manual de Uso Passo a Passo</button>
+      <button class="tab-btn" onclick="showTab('playbooks', this)">3. Playbooks Hall da Fama (Google &amp; Meta)</button>
+      <button class="tab-btn" onclick="showTab('lab', this)">4. Simulador Interativo Local</button>
+    </nav>
+
+    <!-- ABA 1: DESCRIÇÃO -->
+    <section id="panel-desc" class="section-panel active">
+      <div class="card">
+        <h2>Descrição Completa da Ferramenta (HofHuntBounty)</h2>
+        <p>O <strong>HofHuntBounty (<code>hofhunt</code>)</strong> é uma suíte profissional de terminal e bancada offline construída em <strong>Python puro (apenas biblioteca padrão, sem depender de pacotes externos nem APIs de terceiros)</strong> para pesquisa e auditoria de <strong>bug bounty autorizado</strong>.</p>
+        <p>Diferente de scanners genéricos ruidosos, ele automatiza a triagem cirúrgica das classes de vulnerabilidade que geram maior impacto e colocam pesquisadores no <strong>Hall da Fama do Google (<code>bughunters.google.com</code>)</strong> e da <strong>Meta (<code>bugbounty.meta.com</code> / Liga HackerPlus)</strong>, além de programas na <strong>HackerOne</strong> e <strong>Bugcrowd</strong>.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Módulo CLI</th>
+              <th>O que a ferramenta faz por dentro</th>
+              <th>Alvo Principal / Recompensa de Referência</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>hofhunt programs</code> &amp; <code>sync</code></td>
+              <td>Pesquisa programas, pontua o <strong>QA Advantage Score</strong> (0–100) e sincroniza dumps horários públicos da HackerOne e Bugcrowd calculando <em>diff</em> de novos ativos e novas exclusões.</td>
+              <td>Descoberta rápida de novos subdomínios (<em>First-Blood</em>) e escopos com Safe Harbor completo.</td>
+            </tr>
+            <tr>
+              <td><code>hofhunt check</code> &amp; <code>export-scope</code></td>
+              <td>Trava determinística onde <strong>exclusão sempre vence wildcard</strong>. Exporta <code>escopo.txt</code> (para o seu <code>cwehunt</code>), <code>scope_chl.txt</code> (para o <code>chl</code>) e <code>scope.json</code> (para o <code>ctgb</code>).</td>
+              <td>Proteção total contra testar ativos fora do escopo por acidente.</td>
+            </tr>
+            <tr>
+              <td><code>hofhunt apk-audit</code></td>
+              <td>Audita <code>AndroidManifest.xml</code>, diretórios <code>apktool</code> ou <code>.apk</code> (com travas anti-ZipSlip, anti-ZipBomb e anti-XXE). Detecta Deep Links <code>BROWSABLE</code>, App Links sem <code>autoVerify</code>, <code>ContentProviders</code> delegáveis e Intent Redirection.</td>
+              <td><strong>Google Mobile VRP</strong> (até $300k) &amp; <strong>Meta Mobile Deep Link</strong> (até $130k).</td>
+            </tr>
+            <tr>
+              <td><code>hofhunt state-diff</code></td>
+              <td>Compara <strong>100% offline</strong> arquivos <code>.har</code> gravados nas suas próprias contas de teste (Conta A vs. Conta B vs. Bloqueada), interpretando <strong>Meta GraphQL (<code>doc_id</code>)</strong>, <strong>Google RPC (<code>batchexecute</code>)</strong> e REST.</td>
+              <td><strong>Google VRP S2a/S2b</strong> (até $50k) &amp; <strong>Meta ATO / Privacidade / Accounts Center</strong> ($10k–$130k).</td>
+            </tr>
+            <tr>
+              <td><code>hofhunt js-surface</code></td>
+              <td>Analisa bundles <code>.js/.ts/.html</code>, descarta falsos positivos quando há igualdade estrita de <code>event.origin</code>, aponta bypasses por <code>indexOf</code>, <code>postMessage('*')</code>, OAuth e sinks de IA.</td>
+              <td><strong>Google Web/AI VRP</strong> &amp; <strong>Meta OAuth / Meta AI</strong>.</td>
+            </tr>
+            <tr>
+              <td><code>hofhunt report</code></td>
+              <td>Calcula matematicamente o <strong>CVSS v3.1</strong>, mapeia <strong>Bugcrowd VRT (P1–P5)</strong>, estima bônus Google/Meta e gera relatórios prontos em <code>.md</code>, <code>.html</code> e card local para Discord (<code>--discord-out</code>).</td>
+              <td>Aprovação rápida na triagem (<em>Evidence Before Alarm</em>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Publicar no seu GitHub (@ticarollamas-arch)</h2>
+        <p>Na sua máquina ou VPS, execute com seu token pessoal no ambiente (o token nunca é gravado no código nem no <code>.git/config</code>):</p>
+        <pre><code>export GITHUB_TOKEN=ghp_seutoken_com_escopo_repo
+python3 publish.py --repo hofhunt --public</code></pre>
+      </div>
+    </section>
+
+    <!-- ABA 2: MANUAL DE USO -->
+    <section id="panel-manual" class="section-panel">
+      <div class="card">
+        <h2>Manual de Uso — Do Zero ao Relatório</h2>
+        <h3>1. Instalação (Kali, Debian/Ubuntu, macOS, Windows e Termux)</h3>
+        <pre><code>git clone https://github.com/ticarollamas-arch/hofhunt.git
+cd hofhunt
+python3 hofhunt.py --version</code></pre>
+
+        <h3>2. Pesquisar Programas e Sincronizar HackerOne &amp; Bugcrowd</h3>
+        <pre><code># Listar programas ordenados por vantagem para QA/AppSec:
+python3 hofhunt.py programs
+
+# Filtrar por plataforma ou superfície técnica:
+python3 hofhunt.py programs --platform google_vrp
+python3 hofhunt.py programs --platform meta_bounty
+python3 hofhunt.py programs --tag graphql
+python3 hofhunt.py programs --android-only
+
+# Sincronizar dumps horários públicos da HackerOne e Bugcrowd:
+python3 hofhunt.py sync</code></pre>
+
+        <h3>3. Validar Escopo e Integrar com cwehunt / chl / ctgb</h3>
+        <pre><code># Testar se um alvo é permitido (retorna exit code 0 se autorizado, 2 se bloqueado):
+python3 hofhunt.py check https://accountscenter.instagram.com -p meta-bug-bounty
+python3 hofhunt.py check https://support.google.com -p google-vrp-web-cloud
+
+# Gerar escopo.txt, scope_chl.txt e scope.json de uma vez:
+python3 hofhunt.py export-scope meta-bug-bounty -o escopos/meta/</code></pre>
+
+        <h3>4. Auditar Android Manifest / APK (Deep Links &amp; Intent Redirection)</h3>
+        <pre><code>python3 hofhunt.py apk-audit examples/AndroidManifest.exemplo.xml -s examples/escopo.exemplo.txt
+
+# Ou em uma pasta descompilada com apktool:
+apktool d app_autorizado.apk -o pasta_app
+python3 hofhunt.py apk-audit pasta_app -s escopo.txt</code></pre>
+
+        <h3>5. Comparar Contas de Teste Offline via HAR (GraphQL doc_id &amp; Google RPC)</h3>
+        <pre><code>python3 hofhunt.py state-diff \
+  --owner examples/conta_a.exemplo.har \
+  --other examples/conta_b.exemplo.har \
+  --canary "conta_a_privada@exemplo.com,+5531900001111" \
+  -s examples/escopo.exemplo.txt</code></pre>
+
+        <h3>6. Mapear JavaScript Client-Side e Gerar Relatório Final</h3>
+        <pre><code>python3 hofhunt.py js-surface examples/bundle.exemplo.js
+
+python3 hofhunt.py report \
+  --title "BOLA em query GraphQL expõe contato privado entre contas isoladas" \
+  --platform "Meta Bug Bounty" \
+  --asset "api.exemplo.com/api/graphql (doc_id=9911223344)" \
+  --cwe "CWE-639" \
+  --cvss "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N" \
+  --meta-category contact_deanonymization \
+  --interaction zero_click \
+  --league diamond \
+  -o relatorio_hof.md \
+  --html-out relatorio_hof.html \
+  --discord-out resumo_discord.md</code></pre>
+      </div>
+
+      <div class="card">
+        <h2>Estados de Evidência &amp; Códigos de Retorno</h2>
+        <table>
+          <thead>
+            <tr><th>Estado / Exit Code</th><th>Significado</th><th>Ação Recomendada</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>suspeita</code></td><td>Ponto de entrada identificado, depende de análise do filtro no código/servidor.</td><td>Conferir se há sanitização ou allowlist.</td></tr>
+            <tr><td><code>hipotese</code></td><td>Padrão potencialmente vulnerável (ex.: paridade estrutural JSON ou falta de <code>autoVerify</code>).</td><td>Testar com 2 contas suas isoladas.</td></tr>
+            <tr><td><code>achado_configuracao</code></td><td>Flag insegura explícita no manifesto/WebView.</td><td>Confirmar build de produção e impacto real.</td></tr>
+            <tr><td><code>candidato_alta_prioridade</code></td><td>Forte evidência técnica (ex.: canário privado da Conta A vazou na resposta da Conta B).</td><td>Reproduzir limpo do zero e gerar relatório.</td></tr>
+            <tr><td>Exit <code>0</code> / <code>2</code> / <code>3</code></td><td><code>0</code> = Autorizado · <code>2</code> = Bloqueado por Escopo · <code>3</code> = ZipSlip/ZipBomb bloqueado.</td><td>Ideal para encadear com <code>&amp;&amp;</code> em pipelines Bash.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ABA 3: PLAYBOOKS -->
+    <section id="panel-playbooks" class="section-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Playbook Meta Bug Bounty</h2>
+          <ul>
+            <li><strong>Crie 3 contas suas isoladas:</strong> Conta A (dona), Conta B (visitante) e Conta C (bloqueada pela Conta A).</li>
+            <li><strong>Onde focar:</strong> <em>Accounts Center</em>, permissões de Página/Business Suite, GraphQL <code>doc_id</code> de configurações privadas, <em>Meta AI</em> e Deep Links mobile (<code>fb://</code>, <code>instagram://</code>).</li>
+            <li><strong>Método:</strong> grave <code>conta_a.har</code>, <code>conta_b.har</code> e <code>conta_c.har</code>; passe dados exclusivos de A em <code>--canary</code> no <code>hofhunt state-diff</code>.</li>
+            <li><strong>Regra de ouro:</strong> nunca interaja com contas reais; relate sempre o <em>Maximum Achievable Impact</em> com passos mínimos.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Playbook Google Bug Hunters</h2>
+          <ul>
+            <li><strong>Onde focar:</strong> Falhas de lógica <code>S2a/S2b</code> ($13.337–$50.000) em Workspace/Cloud/Drive, apps Android Tier 1 (Mobile VRP até $300k) e <strong>Google AI VRP</strong> (Rogue Actions &amp; Data Exfiltration).</li>
+            <li><strong>Método Web:</strong> rode <code>hofhunt js-surface</code> nos bundles para extrair <code>rpcids</code> do <code>batchexecute</code> e handlers <code>postMessage</code> sem verificação estrita de origem.</li>
+            <li><strong>Método Mobile:</strong> descompile o APK oficial com <code>apktool d</code> e rode <code>hofhunt apk-audit</code> procurando Activities <code>BROWSABLE</code> e <code>ContentProviders</code> com <code>grantUriPermissions</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: LAB INTERATIVO -->
+    <section id="panel-lab" class="section-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Testador Local de Escopo</h2>
+          <label>Programa</label>
+          <select id="labProg">
+            <option value="meta">Meta Bug Bounty (*.instagram.com, *.facebook.com, -cdn.fbsbx.com)</option>
+            <option value="google">Google VRP (*.google.com, -support.google.com, -*.blogspot.com)</option>
+          </select>
+          <label>URL ou Host para Validar</label>
+          <input id="labHost" value="accountscenter.instagram.com">
+          <button class="btn" onclick="testScopeLab()">Validar Escopo</button>
+          <pre id="labScopeOut">Clique em Validar Escopo para testar a precedência de exclusão.</pre>
+        </div>
+
+        <div class="card">
+          <h2>Simulador de Recompensa Hall da Fama</h2>
+          <label>Programa &amp; Classe de Bug</label>
+          <select id="labCalc" onchange="calcLab()">
+            <option value="50000">Google VRP — S2a Logic Flaw Crítico em Tier 0/1 ($50,000)</option>
+            <option value="31337">Google VRP — S2b Logic Flaw Alto em Tier 0/1 ($31,337)</option>
+            <option value="20000">Google AI VRP — Rogue Action / Client C0 Tier 0 ($20,000)</option>
+            <option value="130000">Meta Bug Bounty — Mobile Deep Link / ATO Zero-Click ($130,000)</option>
+            <option value="169000">Meta Bug Bounty — ATO Zero-Click + Diamond League +30% ($169,000)</option>
+            <option value="300000">Google Mobile Tier 1 / WhatsApp Private Processing ($300,000)</option>
+          </select>
+          <div class="kpi" id="labKpi">$50,000 USD</div>
+          <p style="font-size:13px;color:var(--fg-muted)">Valores oficiais de referência máxima para relatórios reproduzíveis sem fatores redutores.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      HofHuntBounty v1.0.0 · Desenvolvido para <b>Ana Caroline Lamas</b> · <b>CyberHuntLab</b> (cyberhuntlab.com.br)
+    </div>
+  </div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function testScopeLab() {
+  const prog = document.getElementById('labProg').value;
+  let h = document.getElementById('labHost').value.trim().toLowerCase();
+  if (h.includes('://')) { try { h = new URL(h).hostname; } catch(e){} }
+  h = h.split('/')[0];
+  const rules = prog === 'meta'
+    ? { inc: ['.facebook.com','facebook.com','.instagram.com','instagram.com','.whatsapp.com'], exc: ['cdn.fbsbx.com'] }
+    : { inc: ['.google.com','google.com','.youtube.com'], exc: ['support.google.com','.blogspot.com'] };
+  const out = document.getElementById('labScopeOut');
+  if (rules.exc.some(e => h === e || (e.startsWith('.') && h.endsWith(e)))) {
+    out.textContent = '[BLOQUEADO · EXIT 2] ' + h + ' atingiu regra explícita de EXCLUSÃO (exclusão vence wildcard).';
+    return;
+  }
+  if (rules.inc.some(i => h === i || (i.startsWith('.') && h.endsWith(i)))) {
+    out.textContent = '[OK · AUTORIZADO · EXIT 0] ' + h + ' está dentro do escopo autorizado.';
+    return;
+  }
+  out.textContent = '[BLOQUEADO · DEFAULT-DENY · EXIT 2] ' + h + ' não consta no escopo.';
+}
+function calcLab() {
+  const v = Number(document.getElementById('labCalc').value);
+  document.getElementById('labKpi').textContent = '$' + v.toLocaleString('en-US') + ' USD';
+}
+</script>
+</body>
+</html>

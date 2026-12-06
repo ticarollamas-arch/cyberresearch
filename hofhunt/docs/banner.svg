@@ -1,124 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="hofhunt — Suíte Bug Bounty Hall of Fame (Google VRP, Meta, HackerOne e Bugcrowd) na paleta oficial do GitHub">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="HofHunt — Suíte Bug Bounty Hall da Fama · Google VRP, Meta, HackerOne e Bugcrowd · CyberHuntLab">
   <defs>
-    <linearGradient id="ghBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="55%" stop-color="#161b22"/>
-      <stop offset="100%" stop-color="#0d1117"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070B14"/>
+      <stop offset="0.6" stop-color="#0D1526"/>
+      <stop offset="1" stop-color="#1A0B2E"/>
     </linearGradient>
-    <linearGradient id="ghAccent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#58a6ff"/>
-      <stop offset="35%" stop-color="#3fb950"/>
-      <stop offset="70%" stop-color="#a371f7"/>
-      <stop offset="100%" stop-color="#f78166"/>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.55" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#EF4444"/>
     </linearGradient>
-    <linearGradient id="wordGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#58a6ff"/>
-      <stop offset="100%" stop-color="#a371f7"/>
+    <linearGradient id="tt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="0.48" stop-color="#E2E8F0"/>
+      <stop offset="0.78" stop-color="#C4B5FD"/>
+      <stop offset="1" stop-color="#A78BFA"/>
     </linearGradient>
-    <radialGradient id="glowBlue" cx="0.14" cy="0.35" r="0.42">
-      <stop offset="0%" stop-color="#1f6feb" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#1f6feb" stop-opacity="0"/>
+    <radialGradient id="glow" cx="0.12" cy="0.5" r="0.38">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowPurple" cx="0.86" cy="0.50" r="0.40">
-      <stop offset="0%" stop-color="#8957e5" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#8957e5" stop-opacity="0"/>
+    <radialGradient id="glowR" cx="0.95" cy="0.1" r="0.4">
+      <stop offset="0" stop-color="#EF4444" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#EF4444" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="ghGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#21262d" stroke-width="1"/>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1E293B" stroke-width="1"/>
     </pattern>
   </defs>
 
-  <!-- Fundo GitHub Primer Dark Canvas (#0d1117 / #161b22) -->
-  <rect width="1280" height="360" rx="16" fill="url(#ghBg)" stroke="#30363d" stroke-width="2"/>
-  <rect width="1280" height="360" rx="16" fill="url(#ghGrid)" opacity="0.75"/>
-  <rect width="1280" height="360" rx="16" fill="url(#glowBlue)"/>
-  <rect width="1280" height="360" rx="16" fill="url(#glowPurple)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#grid)" opacity="0.5"/>
+  <rect width="1200" height="340" rx="20" fill="url(#glow)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#glowR)"/>
 
-  <!-- Cabeçalho CyberHuntLab + GitHub Contribution Squares -->
-  <g transform="translate(64, 42)">
-    <rect x="0" y="0" width="12" height="12" rx="3" fill="#161b22" stroke="#30363d"/>
-    <rect x="17" y="0" width="12" height="12" rx="3" fill="#0e4429"/>
-    <rect x="34" y="0" width="12" height="12" rx="3" fill="#006d32"/>
-    <rect x="51" y="0" width="12" height="12" rx="3" fill="#26a641"/>
-    <rect x="68" y="0" width="12" height="12" rx="3" fill="#39d353"/>
-    <text x="92" y="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#8b949e" letter-spacing="2">CYBERHUNTLAB · ANA CAROLINE LAMAS</text>
+  <!-- Trecho decorativo de terminal no canto superior direito -->
+  <g font-family="JetBrains Mono, Consolas, DejaVu Sans Mono, monospace" font-size="13" fill="#4E5B75">
+    <text x="816" y="52">$ hofhunt check graph.facebook.com -p meta</text>
+    <text x="816" y="72">[ok] escopo carregado: program.json</text>
+    <text x="816" y="92">$ hofhunt state-diff --owner a.har --other b.har</text>
+    <text x="816" y="112">[i] ferramenta + README + manual prontos</text>
+    <text x="816" y="132">[✓] publicado no GitHub</text>
   </g>
 
-  <!-- Título Principal -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="62" y="142" font-size="76" font-weight="800" letter-spacing="-1.5">
-      <tspan fill="url(#wordGrad)">hof</tspan><tspan fill="#f0f6fc">hunt</tspan><tspan fill="#3fb950">_</tspan>
-    </text>
-    <text x="64" y="184" font-size="21" font-weight="600" fill="#e6edf3">
-      Pesquisa Bugcrowd &amp; HackerOne · Auditoria Hall of Fame Google VRP &amp; Meta
-    </text>
-    <text x="64" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" fill="#8b949e">
-      python puro · trava de escopo · apk/deeplink · graphql &amp; rpc state-diff · cvss 3.1
-    </text>
+  <!-- Logo Hexagonal CyberHuntLab -->
+  <g transform="translate(70 92)">
+    <path d="M78 0 146 39v78L78 156 10 117V39Z" fill="#070B14" stroke="url(#ac)" stroke-width="6"/>
+    <path d="M50 58l26 20-26 20" fill="none" stroke="#22D3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M84 102h28" stroke="#EF4444" stroke-width="9" stroke-linecap="round"/>
   </g>
 
-  <!-- Pills Estilo GitHub Labels -->
-  <g transform="translate(64, 238)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">
-    <rect x="0" y="0" width="128" height="30" rx="15" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
-    <circle cx="18" cy="15" r="4" fill="#58a6ff"/>
-    <text x="30" y="19.5" fill="#79c0ff">Google VRP</text>
+  <!-- Título Principal + Subtítulos -->
+  <text x="260" y="138" font-family="Segoe UI, Inter, DejaVu Sans, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="url(#tt)">HofHuntBounty</text>
+  <text x="260" y="184" font-family="Segoe UI, Inter, DejaVu Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#CBD5E1">Pesquisa &amp; Auditoria · Bug Bounty · Ferramentas · GitHub</text>
+  <text x="260" y="222" font-family="JetBrains Mono, Consolas, DejaVu Sans Mono, monospace" font-size="18.5" fill="#22D3EE">Google VRP · Meta · HackerOne · Bugcrowd · CyberHuntLab</text>
 
-    <rect x="140" y="0" width="148" height="30" rx="15" fill="#161b22" stroke="#a371f7" stroke-width="1.2"/>
-    <circle cx="158" cy="15" r="4" fill="#a371f7"/>
-    <text x="170" y="19.5" fill="#d2a8ff">Meta Bounty</text>
+  <!-- 4 Selos (Pills) -->
+  <g font-family="Segoe UI, Inter, DejaVu Sans, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">
+    <rect x="260" y="246" width="150" height="34" rx="17" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.3"/>
+    <text x="335" y="268" text-anchor="middle" fill="#C4B5FD">Google · Meta</text>
 
-    <rect x="300" y="0" width="126" height="30" rx="15" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/>
-    <circle cx="318" cy="15" r="4" fill="#3fb950"/>
-    <text x="330" y="19.5" fill="#56d364">HackerOne</text>
+    <rect x="424" y="246" width="150" height="34" rx="17" fill="#0F172A" stroke="#EF4444" stroke-width="1.3"/>
+    <text x="499" y="268" text-anchor="middle" fill="#FCA5A5">Red Team</text>
 
-    <rect x="438" y="0" width="120" height="30" rx="15" fill="#161b22" stroke="#f78166" stroke-width="1.2"/>
-    <circle cx="456" cy="15" r="4" fill="#f78166"/>
-    <text x="468" y="19.5" fill="#ffa657">Bugcrowd</text>
+    <rect x="588" y="246" width="150" height="34" rx="17" fill="#0F172A" stroke="#22D3EE" stroke-width="1.3"/>
+    <text x="663" y="268" text-anchor="middle" fill="#67E8F9">Open Source</text>
 
-    <rect x="570" y="0" width="136" height="30" rx="15" fill="#161b22" stroke="#e3b341" stroke-width="1.2"/>
-    <circle cx="588" cy="15" r="4" fill="#e3b341"/>
-    <text x="600" y="19.5" fill="#e3b341">Hall of Fame</text>
+    <rect x="752" y="246" width="150" height="34" rx="17" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.3"/>
+    <text x="827" y="268" text-anchor="middle" fill="#C4B5FD">Agente CLI</text>
   </g>
 
-  <!-- Swatch Oficial da Paleta GitHub Primer -->
-  <g transform="translate(64, 294)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">
-    <text x="0" y="14">GitHub Primer Palette:</text>
-    <rect x="164" y="3" width="14" height="14" rx="3" fill="#0d1117" stroke="#30363d"/>
-    <rect x="184" y="3" width="14" height="14" rx="3" fill="#161b22" stroke="#30363d"/>
-    <rect x="204" y="3" width="14" height="14" rx="3" fill="#30363d"/>
-    <rect x="224" y="3" width="14" height="14" rx="3" fill="#58a6ff"/>
-    <rect x="244" y="3" width="14" height="14" rx="3" fill="#3fb950"/>
-    <rect x="264" y="3" width="14" height="14" rx="3" fill="#a371f7"/>
-    <rect x="284" y="3" width="14" height="14" rx="3" fill="#e3b341"/>
-    <rect x="304" y="3" width="14" height="14" rx="3" fill="#f78166"/>
-    <text x="328" y="14">#0d1117 · #161b22 · #58a6ff · #3fb950 · #a371f7</text>
-  </g>
-
-  <!-- Janela de Terminal GitHub Dark Inset (#010409) -->
-  <g transform="translate(808, 44)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">
-    <rect width="416" height="264" rx="12" fill="#010409" stroke="#30363d" stroke-width="1.5"/>
-    <rect width="416" height="34" rx="12" fill="#161b22"/>
-    <path d="M 0 22 H 416 V 34 H 0 Z" fill="#161b22"/>
-    <line x1="0" y1="34" x2="416" y2="34" stroke="#30363d" stroke-width="1"/>
-    <circle cx="20" cy="17" r="5" fill="#f85149"/>
-    <circle cx="38" cy="17" r="5" fill="#e3b341"/>
-    <circle cx="56" cy="17" r="5" fill="#3fb950"/>
-    <text x="208" y="21" text-anchor="middle" fill="#8b949e" font-size="11.5">ticarollamas-arch — hofhunt</text>
-
-    <text x="18" y="60" fill="#8b949e">$ <tspan fill="#f0f6fc">hofhunt check api.meta.com -p meta</tspan></text>
-    <text x="18" y="82" fill="#3fb950">[OK · AUTORIZADO]<tspan fill="#8b949e"> coberto por escopo</tspan></text>
-
-    <text x="18" y="110" fill="#8b949e">$ <tspan fill="#f0f6fc">hofhunt apk-audit AndroidManifest.xml</tspan></text>
-    <text x="18" y="132" fill="#f78166">[HIGH · CWE-939]<tspan fill="#e6edf3"> DeepLink fb:// redirect</tspan></text>
-
-    <text x="18" y="160" fill="#8b949e">$ <tspan fill="#f0f6fc">hofhunt state-diff --owner a.har --other b.har</tspan></text>
-    <text x="18" y="182" fill="#f85149">[CRITICAL · BOLA]<tspan fill="#e6edf3"> GraphQL doc_id leak</tspan></text>
-
-    <text x="18" y="210" fill="#8b949e">$ <tspan fill="#f0f6fc">hofhunt report --google-category S2a_LOGIC_CRITICAL</tspan></text>
-    <text x="18" y="232" fill="#e3b341">★ Tier T0/T1 Est.: $50,000 · CVSS 8.1 (P2)</text>
-    <text x="18" y="252" fill="#58a6ff">✓ Evidência determinística pronta p/ triagem</text>
-  </g>
-
-  <!-- Barra Inferior Gradiente GitHub Primer -->
-  <rect x="16" y="352" width="1248" height="6" rx="3" fill="url(#ghAccent)"/>
+  <!-- Assinatura CyberHuntLab + Barra Gradiente -->
+  <text x="1136" y="312" text-anchor="end" font-family="Segoe UI, Inter, DejaVu Sans, Helvetica, Arial, sans-serif" font-size="15" fill="#94A3B8">cyberhuntlab.com.br</text>
+  <rect x="0" y="332" width="1200" height="8" fill="url(#ac)"/>
 </svg>
