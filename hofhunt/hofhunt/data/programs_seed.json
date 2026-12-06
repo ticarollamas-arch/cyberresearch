@@ -1,0 +1,252 @@
+{
+  "metadata": {
+    "version": "2026.12",
+    "description": "Catálogo offline curado de escopos públicos e matrizes Hall of Fame (Google VRP, Meta Bug Bounty, HackerOne e Bugcrowd). Atualizável via `hofhunt sync`.",
+    "author": "CyberHuntLab"
+  },
+  "programs": [
+    {
+      "id": "google-vrp-web-cloud",
+      "platform": "google_vrp",
+      "handle": "google-vrp",
+      "name": "Google & Alphabet Vulnerability Reward Program (Web & Cloud)",
+      "url": "https://bughunters.google.com/about/rules/google-friends/6625378258649088/google-and-alphabet-vulnerability-reward-program-vrp-rules",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 151515,
+      "hall_of_fame": true,
+      "focus_tags": ["logic-flaw", "bola", "oauth", "batchexecute", "postmessage", "cloud-iam", "ssrf", "xsleaks"],
+      "qa_advantage_score": 98,
+      "notes": "Foco Hall of Fame: falhas de lógica (S2a/S2b até $50.000) em domínios Tier 0/Tier 1, confusão de tenant/permissão no Google Workspace/Cloud e RPCs batchexecute.",
+      "in_scope": [
+        {"target": "*.google.com", "type": "wildcard", "tier": "T0-T2", "bounty": true},
+        {"target": "accounts.google.com", "type": "web", "tier": "T0", "bounty": true},
+        {"target": "mail.google.com", "type": "web", "tier": "T0", "bounty": true},
+        {"target": "drive.google.com", "type": "web", "tier": "T0", "bounty": true},
+        {"target": "console.cloud.google.com", "type": "web", "tier": "T0", "bounty": true},
+        {"target": "*.googleapis.com", "type": "api", "tier": "T0-T1", "bounty": true},
+        {"target": "*.youtube.com", "type": "wildcard", "tier": "T1-T2", "bounty": true},
+        {"target": "*.blogger.com", "type": "wildcard", "tier": "T2", "bounty": true},
+        {"target": "*.withgoogle.com", "type": "wildcard", "tier": "T3b", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "support.google.com", "reason": "Conteúdo de suporte/comunidade com regras específicas; verifique escopo de abuso antes."},
+        {"target": "*.blogspot.com", "reason": "Domínio de conteúdo de usuários (sandboxed); XSS sem atravessar fronteira de origem geralmente não qualifica."}
+      ]
+    },
+    {
+      "id": "google-ai-vrp",
+      "platform": "google_vrp",
+      "handle": "google-ai-vrp",
+      "name": "Google AI Vulnerability Reward Program (Gemini & AI Agents)",
+      "url": "https://bughunters.google.com/",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 50000,
+      "hall_of_fame": true,
+      "focus_tags": ["ai-agents", "indirect-prompt-injection", "data-exfiltration", "rogue-actions", "tool-boundary"],
+      "qa_advantage_score": 96,
+      "notes": "Programa dedicado de IA do Google: prioriza Ações Não Autorizadas (Rogue Actions até $20k+) e Exfiltração de Dados Sensíveis entre contexto/conectores via Indirect Prompt Injection.",
+      "in_scope": [
+        {"target": "gemini.google.com", "type": "ai_web", "tier": "T0", "bounty": true},
+        {"target": "aistudio.google.com", "type": "ai_web", "tier": "T1", "bounty": true},
+        {"target": "notebooklm.google.com", "type": "ai_web", "tier": "T1", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "jailbreak-sem-impacto-de-seguranca.invalid", "reason": "Jailbreaks puramente de conteúdo/alucinação sem impacto de segurança (exfiltração ou ação em conta) não pontuam no AI VRP."}
+      ]
+    },
+    {
+      "id": "google-mobile-vrp",
+      "platform": "google_vrp",
+      "handle": "google-mobile-vrp",
+      "name": "Google Mobile VRP (Android First-Party Apps)",
+      "url": "https://bughunters.google.com/about/rules/android-friends/5743135243608064/google-mobile-vulnerability-reward-program-rules",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 300000,
+      "hall_of_fame": true,
+      "focus_tags": ["android", "apk", "intent-redirection", "deeplink", "content-provider", "webview"],
+      "qa_advantage_score": 99,
+      "notes": "Combinação perfeita para QA Mobile + AppSec: apps Android publicados por Google LLC (Tier 1 paga até $300k para RCE e altas recompensas para roubo de token OAuth via Intent/Deep-Link/ContentProvider).",
+      "in_scope": [
+        {"target": "com.google.android.gms", "type": "android", "tier": "Tier1", "bounty": true},
+        {"target": "com.google.android.gm", "type": "android", "tier": "Tier1", "bounty": true},
+        {"target": "com.google.android.apps.docs", "type": "android", "tier": "Tier1", "bounty": true},
+        {"target": "com.google.android.apps.photos", "type": "android", "tier": "Tier1", "bounty": true},
+        {"target": "com.android.chrome", "type": "android", "tier": "Tier1", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "apps-de-terceiros-na-playstore", "reason": "Apps que não são desenvolvidos pelo Google pertencem ao GPSRP apenas se atenderem critérios específicos de downloads."}
+      ]
+    },
+    {
+      "id": "meta-bug-bounty",
+      "platform": "meta_bounty",
+      "handle": "meta",
+      "name": "Meta Bug Bounty (Facebook, Instagram, WhatsApp, Meta AI, Quest)",
+      "url": "https://bugbounty.meta.com/payout-guidelines/",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 300000,
+      "hall_of_fame": true,
+      "focus_tags": ["graphql", "bola", "deeplink", "intent-redirection", "accounts-center", "2fa-bypass", "meta-ai", "privacy"],
+      "qa_advantage_score": 99,
+      "notes": "Meta paga por 'Maximum Achievable Impact' + bônus HackerPlus (até +30% no Diamond). Categorias ouro para QA/AppSec: Mobile Deep Link & Intent Redirection ($130k), ATO ($130k), Meta AI ($130k), Accounts Center e GraphQL doc_id BOLA/privacidade.",
+      "in_scope": [
+        {"target": "*.facebook.com", "type": "wildcard", "tier": "Core", "bounty": true},
+        {"target": "graph.facebook.com", "type": "api", "tier": "Core", "bounty": true},
+        {"target": "*.instagram.com", "type": "wildcard", "tier": "Core", "bounty": true},
+        {"target": "*.whatsapp.com", "type": "wildcard", "tier": "Core", "bounty": true},
+        {"target": "*.messenger.com", "type": "wildcard", "tier": "Core", "bounty": true},
+        {"target": "accountscenter.facebook.com", "type": "web", "tier": "Core", "bounty": true},
+        {"target": "accountscenter.instagram.com", "type": "web", "tier": "Core", "bounty": true},
+        {"target": "meta.ai", "type": "ai_web", "tier": "Core", "bounty": true},
+        {"target": "com.facebook.katana", "type": "android", "tier": "Mobile", "bounty": true},
+        {"target": "com.instagram.android", "type": "android", "tier": "Mobile", "bounty": true},
+        {"target": "com.whatsapp", "type": "android", "tier": "Mobile", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "terceiros-login-with-facebook.invalid", "reason": "Apps de terceiros que apenas usam 'Login with Facebook' estão fora do escopo."},
+        {"target": "cdn.fbsbx.com", "reason": "Domínio sandbox para arquivos estáticos/anexos isolados sem cookies de sessão principal."}
+      ]
+    },
+    {
+      "id": "h1-github",
+      "platform": "hackerone",
+      "handle": "github",
+      "name": "GitHub Security Bug Bounty",
+      "url": "https://hackerone.com/github",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 30000,
+      "hall_of_fame": true,
+      "focus_tags": ["bola", "graphql", "actions", "oauth", "permissions", "ssrf"],
+      "qa_advantage_score": 92,
+      "notes": "Excelente para matrizes de permissão ( Fine-Grained PATs, GitHub Apps, Organization Roles, GraphQL API, Actions runners ).",
+      "in_scope": [
+        {"target": "github.com", "type": "web", "tier": "Critical", "bounty": true},
+        {"target": "api.github.com", "type": "api", "tier": "Critical", "bounty": true},
+        {"target": "*.githubapp.com", "type": "wildcard", "tier": "High", "bounty": true},
+        {"target": "gist.github.com", "type": "web", "tier": "High", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "shop.github.com", "reason": "Loja de merchandising operada por terceiros."},
+        {"target": "*.github.io", "reason": "Páginas estáticas de usuários (GitHub Pages) em domínio isolado."}
+      ]
+    },
+    {
+      "id": "h1-shopify",
+      "platform": "hackerone",
+      "handle": "shopify",
+      "name": "Shopify Bug Bounty",
+      "url": "https://hackerone.com/shopify",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 50000,
+      "hall_of_fame": true,
+      "focus_tags": ["logic-flaw", "graphql", "bola", "checkout", "staff-permissions", "oauth"],
+      "qa_advantage_score": 95,
+      "notes": "Um dos programas mais rápidos e justos da HackerOne para falhas de lógica de negócio, permissões de Staff Collaborator e GraphQL Admin API (crie lojas próprias de desenvolvimento gratuitas!).",
+      "in_scope": [
+        {"target": "*.myshopify.com", "type": "wildcard", "tier": "Core", "bounty": true},
+        {"target": "admin.shopify.com", "type": "web", "tier": "Core", "bounty": true},
+        {"target": "accounts.shopify.com", "type": "web", "tier": "Core", "bounty": true},
+        {"target": "partners.shopify.com", "type": "web", "tier": "Core", "bounty": true},
+        {"target": "com.shopify.mobile", "type": "android", "tier": "Mobile", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "community.shopify.com", "reason": "Fórum de terceiros fora do escopo principal."}
+      ]
+    },
+    {
+      "id": "h1-gitlab",
+      "platform": "hackerone",
+      "handle": "gitlab",
+      "name": "GitLab Bug Bounty Program",
+      "url": "https://hackerone.com/gitlab",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 35000,
+      "hall_of_fame": true,
+      "focus_tags": ["source-code-review", "graphql", "bola", "ci-cd", "ssrf", "path-traversal"],
+      "qa_advantage_score": 94,
+      "notes": "Código-fonte aberto! Você pode rodar GitLab localmente em Docker, revisar controllers/GraphQL resolvers e testar apenas em contas suas sem tocar dados de terceiros.",
+      "in_scope": [
+        {"target": "gitlab.com", "type": "web", "tier": "Core", "bounty": true},
+        {"target": "customers.gitlab.com", "type": "web", "tier": "High", "bounty": true},
+        {"target": "registry.gitlab.com", "type": "api", "tier": "High", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "about.gitlab.com", "reason": "Site institucional estático."}
+      ]
+    },
+    {
+      "id": "bc-atlassian",
+      "platform": "bugcrowd",
+      "handle": "atlassian",
+      "name": "Atlassian Bug Bounty Program (Jira, Confluence, Bitbucket, Trello)",
+      "url": "https://bugcrowd.com/atlassian",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 25000,
+      "hall_of_fame": true,
+      "focus_tags": ["bola", "tenant-isolation", "graphql", "rest-api", "oauth", "webhooks"],
+      "qa_advantage_score": 93,
+      "notes": "Forte superfície para QA funcional: matrizes de permissão entre projetos/espaços, convidados anônimos, webhooks SSRF e isolamento multi-tenant.",
+      "in_scope": [
+        {"target": "*.atlassian.net", "type": "wildcard", "tier": "P1", "bounty": true},
+        {"target": "api.atlassian.com", "type": "api", "tier": "P1", "bounty": true},
+        {"target": "bitbucket.org", "type": "web", "tier": "P1", "bounty": true},
+        {"target": "trello.com", "type": "web", "tier": "P1", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "community.atlassian.com", "reason": "Comunidade de suporte."}
+      ]
+    },
+    {
+      "id": "bc-openai",
+      "platform": "bugcrowd",
+      "handle": "openai",
+      "name": "OpenAI Bug Bounty Program",
+      "url": "https://bugcrowd.com/openai",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 20000,
+      "hall_of_fame": true,
+      "focus_tags": ["api", "bola", "oauth", "workspace-roles", "ssrf", "postmessage"],
+      "qa_advantage_score": 90,
+      "notes": "Foco em segurança de plataforma, OAuth de Actions/Connectors, isolamento de organizações/workspaces e vazamento de dados entre contas (questões de alinhamento de modelo são fora de escopo).",
+      "in_scope": [
+        {"target": "chatgpt.com", "type": "web", "tier": "P1", "bounty": true},
+        {"target": "platform.openai.com", "type": "web", "tier": "P1", "bounty": true},
+        {"target": "api.openai.com", "type": "api", "tier": "P1", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "community.openai.com", "reason": "Fórum Discourse gerenciado separadamente."}
+      ]
+    },
+    {
+      "id": "bc-tesla",
+      "platform": "bugcrowd",
+      "handle": "tesla",
+      "name": "Tesla Bug Bounty Program",
+      "url": "https://bugcrowd.com/tesla",
+      "safe_harbor": "full",
+      "eligible_for_bounty": true,
+      "max_payout": 15000,
+      "hall_of_fame": true,
+      "focus_tags": ["android", "api", "oauth", "bola", "telemetry"],
+      "qa_advantage_score": 87,
+      "notes": "Boa superfície em APIs mobile, fluxos OAuth e clientes Android (`com.teslamotors.tesla`) com Safe Harbor completo.",
+      "in_scope": [
+        {"target": "*.tesla.com", "type": "wildcard", "tier": "P1", "bounty": true},
+        {"target": "*.teslamotors.com", "type": "wildcard", "tier": "P1", "bounty": true},
+        {"target": "com.teslamotors.tesla", "type": "android", "tier": "Mobile", "bounty": true}
+      ],
+      "out_of_scope": [
+        {"target": "shop.tesla.com", "reason": "Verifique restrições de checkout automatizado."}
+      ]
+    }
+  ]
+}

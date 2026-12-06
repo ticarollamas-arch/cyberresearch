@@ -1,0 +1,6 @@
+# Exemplo de escopo autorizado (exclusões sempre vencem wildcards)
+-support.exemplo.com
+-sandbox.exemplo.com
+*.exemplo.com
+api.exemplo.com
+com.exemplo.mobile

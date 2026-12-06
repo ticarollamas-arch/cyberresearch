@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hofhunt"
+version = "1.0.0"
+description = "Suíte de pesquisa de escopo (HackerOne, Bugcrowd, Google VRP, Meta Bug Bounty), auditoria Android/Deep-Link, matriz diferencial de estado (HAR/GraphQL/RPC) e relatórios nível Hall of Fame — Python puro."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+  {name = "Ana Caroline Lamas", email = "carollamas@cyberhuntlab.com.br"}
+]
+keywords = ["bug-bounty", "google-vrp", "meta-bug-bounty", "hackerone", "bugcrowd", "appsec", "cyberhuntlab"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://cyberhuntlab.com.br"
+Repository = "https://github.com/ticarollamas-arch/hofhunt"
+
+[project.scripts]
+hofhunt = "hofhunt.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hofhunt*"]
+
+[tool.setuptools.package-data]
+hofhunt = ["data/*.json"]
